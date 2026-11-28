@@ -57,8 +57,11 @@ theorem first_order_tower : DigitTower.FirstOrder I0Linear.F I0Linear.seed := by
 
 /-- The seed lies in the DigitTower base class `(1,0,1,0,1,0)` modulo 11. -/
 theorem seed_class : DigitTower.Congruent 11 I0Linear.seed DigitTower.base := by
-  unfold DigitTower.Congruent
-  decide
+  have identity_base : ∀ i : Fin 6, I0Linear.identity i = DigitTower.base i := by
+    decide
+  intro i
+  rw [← identity_base i]
+  exact I0Linear.seed_identity i
 
 /-- All five I0 residuals vanish at the seed modulo 121. -/
 theorem seed_vanishes : DigitTower.Vanishes I0Linear.F 121 I0Linear.seed := by
