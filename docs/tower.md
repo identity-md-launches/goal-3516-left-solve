@@ -65,17 +65,21 @@ for every `n`, so in the limit an 11-adic point) of the I0 norm-one system:
 
 ## Credit and novelty
 
-Mod-11 rigidity of this configuration and a mod-ℓ² solution with valuation one are prior work:
-uwe-schwarz, *magic-squares-of-squares*, `rigidity.md` §3 and §4b (commit `9016ffe`).
+The *magic-squares-of-squares* project proves mod-11 rigidity of this configuration
+in §3 and constructs a mod-ℓ² solution with minimum offset valuation one in §4b.
+[uwe-schwarz, rigidity.md at commit `9016ffe`](https://github.com/uwe-schwarz/magic-squares-of-squares/blob/9016ffe/research/coupled-p2qr-scan/rigidity.md)
 The new content here is the lift to every level ℓ³, ℓ⁴, … (ℓ = 11) along one compatible
 branch, checked in Lean 4 core with no Mathlib. Before this work, levels ℓ³ and beyond
 were open in that source.
 
 ## Verification
 
-Lean 4.36.0, core only. From the repository root (no `lake`):
+Lean 4.36.0, core only. From the repository root, use a workspace-local
+temporary directory so the check also works on hosts without `/tmp`.
 
 ```sh
+mkdir -p test/scratch
+export TMPDIR="$PWD/test/scratch"
 P=MagicResearch; B=$(mktemp -d); mkdir -p $B/$P/Linear $B/$P/Audit; export LEAN_PATH=$B PATH=$(echo $PWD/.imd/fetch/lean/*/bin):$PATH; for m in Center DigitTower Linear/Polynomial Linear/Gaussian I0Linear I0Tower Audit/Tower; do lean -DwarningAsError=true -o $B/$P/$m.olean $P/$m.lean >>$B/l || exit 1; done; leanchecker --fresh $P.Audit.Tower && grep -q "exists_i0_tower' dep" $B/l && ! tr -d '\n' <$B/l | grep -oE "axioms: \[[^]]*\]" | grep -vqE "\[(propext|Classical.choice|Quot.sound|,| )+\]"
 ```
 
