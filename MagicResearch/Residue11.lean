@@ -132,6 +132,8 @@ theorem inMu4_iff_mem_mu4 : ∀ a b : F, InMu4 (a, b) ↔ (a, b) ∈ mu4 := by
   decide +kernel
 
 set_option maxHeartbeats 0 in
+set_option synthInstance.maxHeartbeats 0 in
+set_option synthInstance.maxSize 1000000 in
 /-- The finite kernel-checked calculation over the `12³` norm-one triples. -/
 theorem locus_on_normOne :
     ∀ p ∈ normOne, ∀ q ∈ normOne, ∀ r ∈ normOne,

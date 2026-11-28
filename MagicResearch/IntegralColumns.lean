@@ -353,7 +353,7 @@ theorem column_offset_mod11 {m : Fin 3 → Fin 3 → Nat} {t : Nat} (h : HasMagi
     intro hD; rw [hD, hV]; rfl
   have neg : (pairHi m j : Int) - m 1 1 = -(GInt.sq (column π c)).im →
       toF ((pairHi m j : Int) - m 1 1) = toF e * toF e * sgnF true (V π c) := by
-    intro hD; rw [hD, toF_neg, hV]; simp only [sgnF, if_true]; grind
+    intro hD; rw [hD, toF_neg, hV]; simp only [sgnF, ite_true]; grind
   rcases hcell with ⟨hA, hB⟩ | ⟨hA, hB⟩
   · rcases offset_eq_im_sq A B (m 1 1) ((pairHi m j : Int) - m 1 1) (column π c) u
         (by omega) (by omega) h1 h2 with hD | hD
@@ -410,7 +410,7 @@ theorem class_columns_mod11 {m : Fin 3 → Fin 3 → Nat} {t : Nat} (h : HasMagi
   rw [a2] at h2
   rw [a3] at h3
   cases cs <;> cases es <;>
-    simp only [Bool.false_eq_true, if_true, if_false] at h0 h1 h2 h3
+    simp only [Bool.false_eq_true, ite_true, ite_false] at h0 h1 h2 h3
   · -- reference order: v₂ = v₀ + v₁, v₃ = v₀ − v₁
     refine ⟨fun c => if c.val = 0 then σ0 else if c.val = 1 then σ1
       else if c.val = 2 then σ2 else σ3, Or.inl ?_⟩
