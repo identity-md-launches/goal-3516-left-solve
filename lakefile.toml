@@ -1,0 +1,5 @@
+name = "MagicResearch"
+defaultTargets = ["MagicResearch"]
+
+[[lean_lib]]
+name = "MagicResearch"
